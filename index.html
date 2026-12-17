@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREAMER_NAME – Support the Stream</title>
+<meta name="description" content="Support STREAMER_NAME's gaming streams on YouTube with a donation.">
+<meta name="theme-color" content="#080810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<a class="skip" href="#donate">Skip to donation</a>
+
+<!-- NAVIGATION -->
+<header class="nav">
+  <a href="#home" class="brand"><img src="STREAMER_AVATAR" alt="" onerror="this.style.visibility='hidden'"><span>STREAMER_NAME</span></a>
+  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#donate">Donate</a>
+    <a class="btn btn-sm btn-ghost" href="YOUTUBE_CHANNEL_URL" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <span class="live" id="liveStatus"><i></i> Status: offline (demo)</span>
+    <h1>SUPPORT<br>THE STREAM</h1>
+    <p>Enjoy the streams? Help STREAMER_NAME keep the games, the giveaways and the late nights coming. Every bit counts.</p>
+    <div class="cta-row">
+      <a href="#donate" class="btn btn-primary"><i class="fa-solid fa-heart"></i> SEND A DONATION</a>
+      <a href="YOUTUBE_CHANNEL_URL" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-youtube"></i> WATCH ON YOUTUBE</a>
+    </div>
+  </div>
+  <div class="avatar-wrap"><div class="ring"></div><img src="STREAMER_AVATAR" alt="STREAMER_NAME avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23161630%22/%3E%3Ctext x=%2250%22 y=%2265%22 font-size=%2250%22 text-anchor=%22middle%22%3E🎮%3C/text%3E%3C/svg%3E'"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2>About STREAMER_NAME</h2>
+  <div class="grid3">
+    <article class="card"><i class="fa-solid fa-gamepad"></i><h3>Who I am</h3><p>Replace this text with a short presentation of the streamer: story, style and goals.</p></article>
+    <article class="card"><i class="fa-solid fa-trophy"></i><h3>Games</h3><p>FPS, battle royale, indie gems and competitive ladders. Edit this list to match your content.</p></article>
+    <article class="card"><i class="fa-brands fa-youtube"></i><h3>Channel</h3><p>New videos and live streams every week. <a href="YOUTUBE_CHANNEL_URL" target="_blank" rel="noopener">Visit the channel</a>.</p></article>
+  </div>
+  <div class="socials">
+    <a href="YOUTUBE_CHANNEL_URL" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+    <a href="DISCORD_URL" aria-label="Discord" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i></a>
+    <a href="INSTAGRAM_URL" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section id="donate" class="section">
+  <h2>Make a donation</h2>
+  <p class="note"><i class="fa-solid fa-triangle-exclamation"></i> Demo mode: no real payment is processed or verified until a payment provider is configured.</p>
+  <form id="donationForm" class="card form" novalidate>
+    <fieldset>
+      <legend>Amount (USDT)</legend>
+      <div class="amounts" id="amounts">
+        <button type="button" class="amt" data-amount="1">1</button>
+        <button type="button" class="amt" data-amount="2">2</button>
+        <button type="button" class="amt active" data-amount="5" aria-pressed="true">5</button>
+        <button type="button" class="amt" data-amount="10">10</button>
+        <button type="button" class="amt" data-amount="20">20</button>
+      </div>
+      <label for="custom">Custom amount</label>
+      <input id="custom" type="number" min="1" max="1000" step="0.01" inputmode="decimal" placeholder="Other amount (1–1000)">
+      <p class="err" id="amountErr" role="alert"></p>
+    </fieldset>
+    <label for="nick">Nickname</label>
+    <input id="nick" type="text" maxlength="24" autocomplete="nickname" placeholder="Your nickname (3–24 characters)">
+    <p class="err" id="nickErr" role="alert"></p>
+    <label for="msg">Message <small>(optional)</small></label>
+    <textarea id="msg" rows="3" maxlength="140" placeholder="Say something to the streamer"></textarea>
+    <small class="count"><span id="msgCount">0</span>/140</small>
+    <dl class="summary" aria-live="polite">
+      <div><dt>Donor</dt><dd id="sumNick">–</dd></div>
+      <div><dt>Amount</dt><dd id="sumAmt">5 USDT</dd></div>
+    </dl>
+    <button class="btn btn-primary btn-block" type="submit">CONTINUE <i class="fa-solid fa-arrow-right"></i></button>
+  </form>
+
+  <!-- SUPPORTERS -->
+  <h2 class="sub">Recent supporters</h2>
+  <p class="note">Sample data for demonstration only. These are not real donations.</p>
+  <div class="grid3" id="supporters"></div>
+</section>
+</main>
+
+<!-- PAYMENT MODAL -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden>
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="payTitle">Payment with Binance Pay</h3>
+    <p class="note" id="demoBanner"></p>
+    <div class="pay-grid">
+      <div class="qr" id="qrBox" aria-label="Payment QR code placeholder"><i class="fa-solid fa-qrcode"></i><span>QR code placeholder</span></div>
+      <ol class="steps">
+        <li>Open Binance and choose Pay.</li>
+        <li>Scan the QR code or open the payment link.</li>
+        <li>Send the exact amount shown below in USDT.</li>
+        <li>Keep your payment receipt. The streamer confirms donations manually.</li>
+      </ol>
+    </div>
+    <div class="copybox"><code id="payInfo"></code><button class="btn btn-sm btn-ghost" id="copyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy</button></div>
+    <a class="btn btn-primary btn-block" id="payLink" href="#" target="_blank" rel="noopener noreferrer">OPEN BINANCE PAY</a>
+    <button class="btn btn-ghost btn-block" id="demoBtn" type="button">Finish demo flow</button>
+  </div>
+</div>
+
+<!-- THANK YOU -->
+<div class="thanks" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanksTitle" hidden>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="thanks-box">
+    <i class="fa-solid fa-circle-check"></i>
+    <h2 id="thanksTitle">THANK YOU!</h2>
+    <p id="thanksText"></p>
+    <small>Demo only: no payment was made or verified.</small>
+    <button class="btn btn-primary" id="homeBtn" type="button">BACK TO HOMEPAGE</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="socials">
+    <a href="YOUTUBE_CHANNEL_URL" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+    <a href="DISCORD_URL" aria-label="Discord" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i></a>
+    <a href="INSTAGRAM_URL" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+  <p>Contact: <a href="mailto:contact@example.com">contact@example.com</a></p>
+  <p>&copy; <span id="year"></span> STREAMER_NAME. All rights reserved.</p>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
